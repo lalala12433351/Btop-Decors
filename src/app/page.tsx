@@ -2,6 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/hero/Hero";
 import StatsSection from "@/components/stats/StatsSection";
 import CollectionsSection from "@/components/collections/CollectionsSection";
+import WhyBtopSection from "@/components/why-btop/WhyBtopSection";
 
 export default function HomePage() {
   return (
@@ -13,6 +14,7 @@ export default function HomePage() {
         <div className="space-y-12 py-12 sm:space-y-16 sm:py-16">
           <StatsSection />
           <CollectionsSection />
+          <WhyBtopSection />
         </div>
       </main>
     </>
