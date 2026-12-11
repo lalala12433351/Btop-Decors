@@ -56,4 +56,43 @@ export const images = {
       height: 1333,
     },
   },
+  /** PLACEHOLDER stock photos: replace with real project photos (same file names). */
+  installs: {
+    install01: {
+      src: "/images/installs/install-01.jpg",
+      alt: "Bedroom with teal silk curtains behind an upholstered bed",
+      width: 1717,
+      height: 2576,
+    },
+    install02: {
+      src: "/images/installs/install-02.jpg",
+      alt: "Living room with a grey fabric sectional sofa and wooden slat partition",
+      width: 1679,
+      height: 2000,
+    },
+    install03: {
+      src: "/images/installs/install-03.jpg",
+      alt: "Hallway with grey botanical wallpaper and a round mirror",
+      width: 2000,
+      height: 1335,
+    },
+    install04: {
+      src: "/images/installs/install-04.jpg",
+      alt: "Formal drapes with a gold valance and embroidered sheer curtain",
+      width: 2000,
+      height: 1333,
+    },
+    install05: {
+      src: "/images/installs/install-05.jpg",
+      alt: "Wooden window blinds filtering warm sunlight",
+      width: 1333,
+      height: 2000,
+    },
+    install06: {
+      src: "/images/installs/install-06.jpg",
+      alt: "Artificial grass being rolled out on a wooden floor",
+      width: 2000,
+      height: 1500,
+    },
+  },
 } satisfies Record<string, Record<string, SiteImage>>;

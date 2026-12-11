@@ -3,6 +3,7 @@ import Hero from "@/components/hero/Hero";
 import StatsSection from "@/components/stats/StatsSection";
 import CollectionsSection from "@/components/collections/CollectionsSection";
 import WhyBtopSection from "@/components/why-btop/WhyBtopSection";
+import RecentInstallsSection from "@/components/recent-installs/RecentInstallsSection";
 
 export default function HomePage() {
   return (
@@ -15,6 +16,7 @@ export default function HomePage() {
           <StatsSection />
           <CollectionsSection />
           <WhyBtopSection />
+          <RecentInstallsSection />
         </div>
       </main>
     </>
