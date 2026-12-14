@@ -1,46 +1,45 @@
 "use client";
 
 import { useState } from "react";
-import type { ConsultationFormData, FormErrors } from "@/types/consultation";
+import type { ConsultationFormData, FormAudience, FormErrors } from "@/types/consultation";
+import { FORM_VARIANTS } from "@/lib/form-variants";
 import { validateStepOne, validateStepTwo } from "@/lib/validation";
 import Button from "@/components/ui/Button";
-import { ArrowLeftIcon } from "@/components/icons";
+import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons";
 import FormHeader from "./FormHeader";
-import TrustBadges from "./TrustBadges";
+import FormHighlights from "./FormHighlights";
 import StepContactDetails from "./StepContactDetails";
 import StepProjectDetails from "./StepProjectDetails";
 import FormSuccess from "./FormSuccess";
 import LegalNote from "./LegalNote";
 
-const TOTAL_STEPS = 2;
-
-const INITIAL_DATA: ConsultationFormData = {
+const INITIAL_DATA: Omit<ConsultationFormData, "audience"> = {
   name: "",
   countryCode: "+91",
   phone: "",
   whatsappUpdates: true,
-  city: "",
+  area: "",
   propertyType: "",
-  rooms: [],
+  studio: "",
+  needs: [],
   timeline: "",
 };
 
-const STEP_COPY = {
-  1: {
-    title: "Let's get you started",
-    subtitle: "Share your details and our team will reach out to schedule your free consultation",
-  },
-  2: {
-    title: "Tell us about your home",
-    subtitle: "A few quick details help us match you with the right designer",
-  },
-} as const;
-
 type Status = "idle" | "submitting" | "success" | "error";
 
-export default function ConsultationForm() {
+type ConsultationFormProps = {
+  /** Picks the wording and the questions in step 2. */
+  audience?: FormAudience;
+  /** Extra content under the thank-you message. */
+  successExtra?: React.ReactNode;
+  /** Called once the enquiry has been accepted. */
+  onSent?: () => void;
+};
+
+export default function ConsultationForm({ audience = "home", successExtra, onSent }: ConsultationFormProps) {
+  const copy = FORM_VARIANTS[audience];
   const [step, setStep] = useState<1 | 2>(1);
-  const [data, setData] = useState<ConsultationFormData>(INITIAL_DATA);
+  const [data, setData] = useState<ConsultationFormData>({ ...INITIAL_DATA, audience });
   const [touched, setTouched] = useState<Partial<Record<keyof ConsultationFormData, boolean>>>({});
   const [status, setStatus] = useState<Status>("idle");
 
@@ -78,6 +77,7 @@ export default function ConsultationForm() {
       });
       if (!response.ok) throw new Error("Request failed");
       setStatus("success");
+      onSent?.();
     } catch {
       setStatus("error");
     }
@@ -86,45 +86,50 @@ export default function ConsultationForm() {
   if (status === "success") {
     return (
       <FormCard>
-        <FormSuccess name={data.name} />
+        <div className="p-6 sm:p-7">
+          <FormSuccess name={data.name} message={copy.successMessage}>
+            {successExtra}
+          </FormSuccess>
+        </div>
       </FormCard>
     );
   }
 
-  const copy = STEP_COPY[step];
-
   return (
     <FormCard>
-      <form onSubmit={handleSubmit} noValidate aria-labelledby="consultation-title" className="space-y-6">
-        <FormHeader title={copy.title} subtitle={copy.subtitle} step={step} totalSteps={TOTAL_STEPS} />
-
-        {step === 1 ? (
-          <>
-            <TrustBadges />
-            <StepContactDetails data={data} errors={visibleErrors} onChange={handleChange} onBlur={handleBlur} />
-          </>
-        ) : (
-          <StepProjectDetails data={data} errors={visibleErrors} onChange={handleChange} onBlur={handleBlur} />
-        )}
-
-        {status === "error" && (
-          <p role="alert" className="rounded-[3px] bg-error/10 px-4 py-3 text-[14px] text-error">
-            Something went wrong. Please try again.
-          </p>
-        )}
-
-        <div className="flex gap-3 pt-2">
-          {step === 2 && (
-            <Button type="button" variant="ghost" onClick={() => setStep(1)} aria-label="Back to your details">
-              <ArrowLeftIcon className="size-4" />
-            </Button>
-          )}
-          <Button type="submit" disabled={!isStepValid || status === "submitting"}>
-            {step === 1 ? "Next" : status === "submitting" ? "Sending…" : "Book free consultation"}
-          </Button>
+      <form onSubmit={handleSubmit} noValidate aria-labelledby="consultation-title">
+        <div className="bg-ink px-5 py-5 sm:px-7 sm:py-6">
+          <FormHeader {...copy.steps[step]} />
+          {step === 1 && copy.highlights && <FormHighlights items={copy.highlights} />}
         </div>
 
-        <LegalNote />
+        <div className="space-y-5 px-5 py-5 sm:px-7 sm:py-6">
+          {step === 1 ? (
+            <StepContactDetails data={data} errors={visibleErrors} onChange={handleChange} onBlur={handleBlur} />
+          ) : (
+            <StepProjectDetails data={data} errors={visibleErrors} onChange={handleChange} onBlur={handleBlur} />
+          )}
+
+          {status === "error" && (
+            <p role="alert" className="rounded-xl bg-error/10 px-4 py-3 text-[14px] text-error">
+              Something went wrong. Please try again.
+            </p>
+          )}
+
+          <div className="flex gap-3 pt-1">
+            {step === 2 && (
+              <Button type="button" variant="ghost" onClick={() => setStep(1)} aria-label="Back to your details">
+                <ArrowLeftIcon className="size-4" />
+              </Button>
+            )}
+            <Button type="submit" disabled={!isStepValid || status === "submitting"}>
+              {step === 1 ? "Continue" : status === "submitting" ? "Sending…" : copy.submitLabel}
+              {step === 1 && <ArrowRightIcon className="size-4" />}
+            </Button>
+          </div>
+
+          <LegalNote />
+        </div>
       </form>
     </FormCard>
   );
@@ -132,10 +137,7 @@ export default function ConsultationForm() {
 
 function FormCard({ children }: { children: React.ReactNode }) {
   return (
-    <div
-      id="consultation"
-      className="w-full min-w-0 scroll-mt-24 rounded-2xl bg-white p-6 shadow-[0_24px_60px_-20px_rgba(20,14,10,0.45)] sm:p-10"
-    >
+    <div className="mx-auto w-full min-w-0 max-w-[440px] overflow-hidden rounded-2xl bg-cream shadow-[0_24px_60px_-20px_rgba(20,14,10,0.3)]">
       {children}
     </div>
   );

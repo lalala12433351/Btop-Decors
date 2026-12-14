@@ -3,11 +3,10 @@
 /* Btop Decors design tokens */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-noto-serif), ui-serif, Georgia, serif;
 
   /* Primary colours */
   --color-primary: #d4c1a9; /* sand: buttons, borders, highlights */
-  --color-cream: #faf7f2; /* cream: fields and light sections */
+  --color-cream: #faf7f2; /* cream: light sections and the form */
 
   /* Shades of the primary sand */
   --color-primary-dark: #c3ad91; /* hover on sand */
@@ -21,13 +20,67 @@
   --color-disabled: #a59c93;
   --color-error: #b3453a;
 
+  /* Names that shadcn-style components in components/ui expect */
+  --color-background: var(--color-page);
+  --color-foreground: var(--color-ink);
+  --color-card: #ffffff;
+  --color-border: #e3d7c6;
+  --color-muted-foreground: #6b5d4e;
+
   /* Form fields */
-  --color-field: var(--color-cream);
-  --color-field-border: var(--color-primary);
+  --color-field: #ffffff;
+  --color-field-border: var(--color-border);
+}
+
+/* Navbar while it is see-through: at the top of the page with the mobile menu closed */
+@custom-variant nav-top {
+  &:is(.site-nav:not([data-solid], :has([aria-expanded="true"])), .site-nav:not([data-solid], :has([aria-expanded="true"])) *) {
+    @slot;
+  }
+}
+/* ...over a dark first section: white text */
+@custom-variant nav-clear {
+  &:is(.site-nav:not([data-solid], :has([aria-expanded="true"])):not([data-on-light]), .site-nav:not([data-solid], :has([aria-expanded="true"])):not([data-on-light]) *) {
+    @slot;
+  }
+}
+/* ...over a light first section: dark text */
+@custom-variant nav-light {
+  &:is(.site-nav:not([data-solid], :has([aria-expanded="true"]))[data-on-light], .site-nav:not([data-solid], :has([aria-expanded="true"]))[data-on-light] *) {
+    @slot;
+  }
+}
+
+/* Shared spacing: change these to make the whole site roomier or tighter */
+:root {
+  --nav-height: 5.5rem;
+  --site-width: 95rem;
+  --site-gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-space: clamp(4.5rem, 8.5vw, 9rem);
+  /* Distance from the screen edge to the content, for sections that run edge to edge */
+  --site-edge: max(var(--site-gutter), calc(50vw - var(--site-width) / 2 + var(--site-gutter)));
+}
+
+/* Headings and large numbers: change the weight or spacing here for the whole site */
+@utility type-heading {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+@utility site-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--site-width);
+  padding-inline: var(--site-gutter);
+}
+
+@utility section-space {
+  padding-block: var(--section-space);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height); /* keeps sections clear of the sticky navbar */
 }
 
 body {

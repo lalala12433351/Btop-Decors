@@ -1,5 +1,10 @@
 import type { ConsultationFormData, FormErrors } from "@/types/consultation";
 
+function isValidPhone(countryCode: string, phone: string): boolean {
+  const digits = phone.replace(/\D/g, "");
+  return countryCode === "+91" ? /^[6-9]\d{9}$/.test(digits) : /^\d{6,14}$/.test(digits);
+}
+
 export function validateStepOne(data: ConsultationFormData): FormErrors {
   const errors: FormErrors = {};
 
@@ -7,14 +12,12 @@ export function validateStepOne(data: ConsultationFormData): FormErrors {
     errors.name = "Please enter your name";
   }
 
-  const digits = data.phone.replace(/\D/g, "");
-  const isIndia = data.countryCode === "+91";
-  if (isIndia ? !/^[6-9]\d{9}$/.test(digits) : !/^\d{6,14}$/.test(digits)) {
+  if (!isValidPhone(data.countryCode, data.phone)) {
     errors.phone = "Please enter a valid phone number";
   }
 
-  if (!data.city) {
-    errors.city = "Please select your city";
+  if (!data.area) {
+    errors.area = "Please select your area";
   }
 
   return errors;
@@ -23,11 +26,15 @@ export function validateStepOne(data: ConsultationFormData): FormErrors {
 export function validateStepTwo(data: ConsultationFormData): FormErrors {
   const errors: FormErrors = {};
 
-  if (!data.propertyType) {
+  if (data.audience === "designer") {
+    if (data.studio.trim().length < 2) {
+      errors.studio = "Please enter your studio name";
+    }
+  } else if (!data.propertyType) {
     errors.propertyType = "Please select your property type";
   }
-  if (data.rooms.length === 0) {
-    errors.rooms = "Pick at least one option";
+  if (data.needs.length === 0) {
+    errors.needs = "Pick at least one option";
   }
   if (!data.timeline) {
     errors.timeline = "Please select a timeline";

@@ -60,7 +60,7 @@ export default function SelectField({
             </option>
           ))}
         </select>
-        <ChevronDownIcon className="pointer-events-none absolute right-5 top-1/2 size-4 -translate-y-1/2 text-muted" />
+        <ChevronDownIcon className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
       </div>
       <FieldError id={errorId} message={error} />
     </div>

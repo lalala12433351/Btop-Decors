@@ -31,7 +31,7 @@ export default function CollectionTabs({ collections, activeId, onSelect }: Coll
       <div
         role="tablist"
         aria-label="Interior categories"
-        className="-mb-px flex gap-8 overflow-x-auto pr-8 [mask-image:linear-gradient(to_right,black_85%,transparent)] md:pr-0 md:[mask-image:none] [scrollbar-width:none] sm:gap-10 [&::-webkit-scrollbar]:hidden"
+        className="-mb-px flex gap-8 overflow-x-auto pr-8 [mask-image:linear-gradient(to_right,black_85%,transparent)] md:pr-0 md:[mask-image:none] [scrollbar-width:none] sm:gap-12 xl:gap-16 [&::-webkit-scrollbar]:hidden"
       >
         {collections.map((collection, index) => {
           const isActive = collection.id === activeId;
@@ -49,7 +49,7 @@ export default function CollectionTabs({ collections, activeId, onSelect }: Coll
               tabIndex={isActive ? 0 : -1}
               onClick={() => onSelect(collection.id)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className={`shrink-0 whitespace-nowrap border-b-2 pb-4 text-[16px] transition sm:text-[18px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep ${
+              className={`shrink-0 whitespace-nowrap border-b-2 pb-5 text-[16px] transition sm:text-[18px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep ${
                 isActive
                   ? "border-primary-deep text-primary-deep"
                   : "border-transparent text-ink hover:text-primary-deep"

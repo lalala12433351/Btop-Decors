@@ -9,15 +9,40 @@ export const COUNTRY_CODES: CountryCode[] = [
   { code: "GB", dialCode: "+44", flag: "🇬🇧", name: "United Kingdom" },
 ];
 
-export const CITIES: SelectOption[] = [
-  { value: "bengaluru", label: "Bengaluru" },
-  { value: "chennai", label: "Chennai" },
-  { value: "hyderabad", label: "Hyderabad" },
-  { value: "kochi", label: "Kochi" },
-  { value: "mumbai", label: "Mumbai" },
-  { value: "pune", label: "Pune" },
-  { value: "delhi-ncr", label: "Delhi NCR" },
-  { value: "other", label: "Other" },
+/** Bangalore areas, A to Z. Add or remove areas to match where Btop Decors works. */
+export const AREAS: SelectOption[] = [
+  { value: "banashankari", label: "Banashankari" },
+  { value: "bannerghatta-road", label: "Bannerghatta Road" },
+  { value: "basavanagudi", label: "Basavanagudi" },
+  { value: "bellandur", label: "Bellandur" },
+  { value: "btm-layout", label: "BTM Layout" },
+  { value: "cv-raman-nagar", label: "CV Raman Nagar" },
+  { value: "electronic-city", label: "Electronic City" },
+  { value: "frazer-town", label: "Frazer Town" },
+  { value: "hebbal", label: "Hebbal" },
+  { value: "hennur", label: "Hennur" },
+  { value: "hsr-layout", label: "HSR Layout" },
+  { value: "indiranagar", label: "Indiranagar" },
+  { value: "jayanagar", label: "Jayanagar" },
+  { value: "jp-nagar", label: "JP Nagar" },
+  { value: "kalyan-nagar", label: "Kalyan Nagar" },
+  { value: "kanakapura-road", label: "Kanakapura Road" },
+  { value: "kengeri", label: "Kengeri" },
+  { value: "koramangala", label: "Koramangala" },
+  { value: "kr-puram", label: "KR Puram" },
+  { value: "malleshwaram", label: "Malleshwaram" },
+  { value: "marathahalli", label: "Marathahalli" },
+  { value: "mg-road", label: "MG Road" },
+  { value: "rajajinagar", label: "Rajajinagar" },
+  { value: "rr-nagar", label: "RR Nagar" },
+  { value: "rt-nagar", label: "RT Nagar" },
+  { value: "sadashivanagar", label: "Sadashivanagar" },
+  { value: "sarjapur-road", label: "Sarjapur Road" },
+  { value: "vijayanagar", label: "Vijayanagar" },
+  { value: "whitefield", label: "Whitefield" },
+  { value: "yelahanka", label: "Yelahanka" },
+  { value: "yeshwanthpur", label: "Yeshwanthpur" },
+  { value: "other", label: "Other area in Bangalore" },
 ];
 
 export const PROPERTY_TYPES: SelectOption[] = [
@@ -44,14 +69,9 @@ export const TIMELINES: SelectOption[] = [
   { value: "exploring", label: "Just exploring" },
 ];
 
-/**
- * Trust badges shown at the top of the form.
- * Replace these with Btop Decors' real figures before going live.
- */
-export const TRUST_BADGES = [
-  { icon: "warranty", label: "Lifetime warranty" },
-  { icon: "homes", label: "1,00,000+ homes" },
-  { icon: "rating", label: "4.7 rating" },
-] as const;
-
-export type TrustBadgeIcon = (typeof TRUST_BADGES)[number]["icon"];
+export const TRADE_PROJECT_TYPES: SelectOption[] = [
+  { value: "homes", label: "Homes" },
+  { value: "offices", label: "Offices" },
+  { value: "hotels", label: "Hotels" },
+  { value: "other", label: "Other" },
+];
