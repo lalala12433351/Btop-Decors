@@ -3,7 +3,7 @@
  * PLACEHOLDERS: replace every value with Btop Decors' real numbers before going live.
  */
 export const TRUST_STATS = {
-  heading: "Why Trust Btop Decors as Your Interior Designer?",
+  heading: "Why Trust Us",
   items: [
     { value: "500+", label: "#DeliveredHomes" },
     { value: "25+", label: "Expert Interior Designers" },

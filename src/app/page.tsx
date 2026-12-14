@@ -1,9 +1,13 @@
 import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import Hero from "@/components/hero/Hero";
+import FloatingConsultation from "@/components/consultation/FloatingConsultation";
 import StatsSection from "@/components/stats/StatsSection";
 import CollectionsSection from "@/components/collections/CollectionsSection";
 import WhyBtopSection from "@/components/why-btop/WhyBtopSection";
 import RecentInstallsSection from "@/components/recent-installs/RecentInstallsSection";
+import ForDesignersSection from "@/components/for-designers/ForDesignersSection";
+import ReviewsSection from "@/components/reviews/ReviewsSection";
 
 export default function HomePage() {
   return (
@@ -11,14 +15,16 @@ export default function HomePage() {
       <Navbar />
       <main className="flex-1 bg-page">
         <Hero />
-        {/* Gap between sections shows the page background */}
-        <div className="space-y-12 py-12 sm:space-y-16 sm:py-16">
-          <StatsSection />
-          <CollectionsSection />
-          <WhyBtopSection />
-          <RecentInstallsSection />
-        </div>
+        {/* Each section sets its own background and uses the shared section-space padding */}
+        <StatsSection />
+        <CollectionsSection />
+        <WhyBtopSection />
+        <RecentInstallsSection />
+        <ForDesignersSection />
+        <ReviewsSection />
       </main>
+      <Footer />
+      <FloatingConsultation />
     </>
   );
 }

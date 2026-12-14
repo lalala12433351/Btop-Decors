@@ -7,6 +7,7 @@ import { CaretDownIcon } from "@/components/icons";
 type PhoneFieldProps = {
   id: string;
   label: string;
+  placeholder?: string;
   countries: CountryCode[];
   countryCode: string;
   phone: string;
@@ -20,6 +21,7 @@ type PhoneFieldProps = {
 export default function PhoneField({
   id,
   label,
+  placeholder = "Enter phone number",
   countries,
   countryCode,
   phone,
@@ -38,13 +40,13 @@ export default function PhoneField({
         {label}
       </FieldLabel>
       <div
-        className={`flex h-12 w-full overflow-hidden rounded-[3px] border border-field-border bg-field transition focus-within:border-primary-deep focus-within:ring-2 focus-within:ring-primary/40 ${
+        className={`flex h-12 w-full overflow-hidden rounded-xl border border-field-border bg-field transition focus-within:border-primary-deep focus-within:ring-2 focus-within:ring-primary/40 ${
           error ? fieldInvalid : ""
         }`}
       >
         {/* Country picker: a native select sits invisibly on top of the flag */}
-        <div className="relative flex w-[88px] shrink-0 items-center justify-center gap-2 border-r border-field-border">
-          <span className="text-2xl leading-none" aria-hidden="true">
+        <div className="relative flex w-[76px] shrink-0 items-center justify-center gap-2 border-r border-field-border">
+          <span className="text-xl leading-none" aria-hidden="true">
             {selected.flag}
           </span>
           <CaretDownIcon className="size-3 text-muted" />
@@ -66,14 +68,14 @@ export default function PhoneField({
           type="tel"
           inputMode="numeric"
           autoComplete="tel-national"
-          placeholder="Enter phone number"
+          placeholder={placeholder}
           value={phone}
           required={required}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
           onChange={(e) => onPhoneChange(e.target.value.replace(/[^\d\s]/g, ""))}
           onBlur={onBlur}
-          className="h-full min-w-0 flex-1 bg-transparent px-4 text-[16px] text-ink placeholder:text-muted/90 outline-none"
+          className="h-full min-w-0 flex-1 bg-transparent px-4 text-[16px] sm:text-[15px] text-ink placeholder:text-muted/90 outline-none"
         />
       </div>
       <FieldError id={errorId} message={error} />

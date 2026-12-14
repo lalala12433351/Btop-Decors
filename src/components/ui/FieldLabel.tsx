@@ -14,11 +14,11 @@ export default function FieldLabel({
   id,
 }: FieldLabelProps) {
   const className =
-    "mb-2 block text-[13px] font-medium uppercase tracking-[0.14em] text-ink";
+    "mb-2 block text-[14px] font-medium text-ink";
   const content = (
     <>
       {children}
-      {required && <span className="text-primary-deep">*</span>}
+      {required && <span className="text-primary-deep"> *</span>}
     </>
   );
 

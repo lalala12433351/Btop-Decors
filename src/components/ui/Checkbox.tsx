@@ -16,11 +16,11 @@ export default function Checkbox({ id, label, checked, onChange }: CheckboxProps
           type="checkbox"
           checked={checked}
           onChange={(e) => onChange(e.target.checked)}
-          className="peer absolute inset-0 cursor-pointer appearance-none rounded-[3px] border border-field-border bg-field checked:border-primary checked:bg-primary focus-visible:ring-2 focus-visible:ring-primary-deep/30 focus-visible:outline-none"
+          className="peer absolute inset-0 cursor-pointer appearance-none rounded-md border border-primary bg-field checked:border-primary checked:bg-primary focus-visible:ring-2 focus-visible:ring-primary-deep/30 focus-visible:outline-none"
         />
         <CheckIcon className="pointer-events-none relative size-3.5 text-ink opacity-0 peer-checked:opacity-100" />
       </span>
-      <span className="text-[16px] text-muted">{label}</span>
+      <span className="text-[14px] text-muted">{label}</span>
     </label>
   );
 }

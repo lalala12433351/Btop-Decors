@@ -33,11 +33,11 @@ export default function CollectionsGallery({
         id="collection-panel"
         role="tabpanel"
         aria-labelledby={`tab-${active.id}`}
-        className="mt-8 grid gap-4 sm:mt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,300px)] lg:gap-6"
+        className="mt-8 grid gap-5 sm:mt-10 lg:h-[clamp(27rem,56svh,34rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,260px)] lg:gap-6"
       >
         <CollectionFeature collection={active} />
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-1 lg:gap-4">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-1 lg:grid-rows-4 lg:gap-4">
           {upNext.map((collection) => (
             <CollectionThumbnail key={collection.id} collection={collection} onSelect={setActiveId} />
           ))}

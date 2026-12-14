@@ -1,5 +1,6 @@
 import type { ConsultationFormData, FormErrors } from "@/types/consultation";
-import { CITIES, COUNTRY_CODES } from "@/lib/form-options";
+import { AREAS, COUNTRY_CODES } from "@/lib/form-options";
+import { FORM_VARIANTS } from "@/lib/form-variants";
 import TextField from "@/components/ui/TextField";
 import PhoneField from "@/components/ui/PhoneField";
 import Checkbox from "@/components/ui/Checkbox";
@@ -12,8 +13,10 @@ type StepContactDetailsProps = {
   onBlur: (field: keyof ConsultationFormData) => void;
 };
 
-/** Step 1: name, phone, WhatsApp opt-in and city. */
+/** Step 1: name, phone, WhatsApp opt-in and area in Bangalore. */
 export default function StepContactDetails({ data, errors, onChange, onBlur }: StepContactDetailsProps) {
+  const { namePlaceholder, phonePlaceholder, areaPlaceholder } = FORM_VARIANTS[data.audience];
+
   return (
     <div className="space-y-5">
       <TextField
@@ -21,17 +24,18 @@ export default function StepContactDetails({ data, errors, onChange, onBlur }: S
         label="Name"
         required
         autoComplete="name"
-        placeholder="Enter your name"
+        placeholder={namePlaceholder}
         value={data.name}
         error={errors.name}
         onChange={(e) => onChange("name", e.target.value)}
         onBlur={() => onBlur("name")}
       />
 
-      <div className="space-y-4">
+      <div className="space-y-3">
         <PhoneField
           id="phone"
           label="Phone number"
+          placeholder={phonePlaceholder}
           required
           countries={COUNTRY_CODES}
           countryCode={data.countryCode}
@@ -50,14 +54,15 @@ export default function StepContactDetails({ data, errors, onChange, onBlur }: S
       </div>
 
       <SelectField
-        id="city"
-        placeholder="Select City"
-        options={CITIES}
-        value={data.city}
-        error={errors.city}
+        id="area"
+        label="Area"
+        placeholder={areaPlaceholder}
+        options={AREAS}
+        value={data.area}
+        error={errors.area}
         required
-        onChange={(city) => onChange("city", city)}
-        onBlur={() => onBlur("city")}
+        onChange={(area) => onChange("area", area)}
+        onBlur={() => onBlur("area")}
       />
     </div>
   );

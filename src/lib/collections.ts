@@ -11,7 +11,7 @@ export type Collection = {
 export const COLLECTIONS_SECTION = {
   heading: "Discover Perfect Home Interiors",
   ctaLabel: "Explore all designs",
-  ctaHref: "/collections", // TODO: point to the real collections page once it exists
+  ctaHref: "/products",
 };
 
 /** Tabs appear in this order. */

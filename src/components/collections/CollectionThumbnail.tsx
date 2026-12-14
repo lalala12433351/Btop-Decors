@@ -13,7 +13,7 @@ export default function CollectionThumbnail({ collection, onSelect }: Collection
       type="button"
       onClick={() => onSelect(collection.id)}
       aria-label={`Show ${collection.name}`}
-      className="group relative aspect-[16/9] overflow-hidden rounded-md ring-primary-deep transition hover:ring-2 focus-visible:ring-2 focus-visible:outline-none"
+      className="group relative aspect-[16/9] lg:aspect-auto overflow-hidden rounded-md ring-primary-deep transition hover:ring-2 focus-visible:ring-2 focus-visible:outline-none"
     >
       <Image
         src={collection.image.src}

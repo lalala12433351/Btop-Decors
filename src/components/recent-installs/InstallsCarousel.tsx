@@ -28,12 +28,12 @@ export default function InstallsCarousel({ installs }: { installs: Install[] }) 
     const track = trackRef.current;
     const card = track?.querySelector("article");
     if (!track || !card) return;
-    const gap = 24;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     track.scrollBy({ left: direction * (card.clientWidth + gap), behavior: "smooth" });
   };
 
   const buttonClass =
-    "flex size-12 items-center justify-center rounded-full border border-primary bg-white text-ink transition hover:bg-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-deep";
+    "flex size-14 items-center justify-center rounded-full border border-primary bg-white text-ink transition hover:bg-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-deep";
 
   return (
     <div>
@@ -43,14 +43,14 @@ export default function InstallsCarousel({ installs }: { installs: Install[] }) 
         role="region"
         aria-label="Recent installs"
         tabIndex={0}
-        className="-ml-5 mr-[calc(50%-50vw)] flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-pl-5 pl-5 pr-5 pb-2 [scrollbar-width:none] sm:-ml-8 sm:scroll-pl-8 sm:pl-8 sm:pr-8 [&::-webkit-scrollbar]:hidden focus-visible:outline-none"
+        className="-ml-5 mr-[calc(50%-50vw)] flex snap-x snap-mandatory gap-6 lg:gap-8 overflow-x-auto scroll-pl-5 pl-5 pr-5 pb-2 [scrollbar-width:none] sm:-ml-8 sm:scroll-pl-8 sm:pl-8 sm:pr-8 [&::-webkit-scrollbar]:hidden focus-visible:outline-none"
       >
         {installs.map((install) => (
           <InstallCard key={install.id} install={install} />
         ))}
       </div>
 
-      <div className="mt-8 flex justify-end gap-3">
+      <div className="mt-12 flex justify-end gap-4">
         <button
           type="button"
           onClick={() => scrollByCard(-1)}
