@@ -15,7 +15,7 @@ export default function WorksHero() {
       <div className="pointer-events-none px-5 pt-[calc(var(--nav-height)+2.5rem)] pb-10 sm:px-8 lg:absolute lg:inset-0 lg:z-10 lg:flex lg:flex-col lg:items-center lg:justify-center lg:p-0 lg:text-center">
         <h1
           id="works-heading"
-          className="text-[17vw] leading-[0.95] font-medium tracking-[-0.05em] whitespace-nowrap text-primary lg:text-[13vw]"
+          className="text-[min(17vw,30svh)] leading-[0.95] font-medium tracking-[-0.05em] whitespace-nowrap text-primary lg:text-[13vw]"
         >
           {heading}
         </h1>

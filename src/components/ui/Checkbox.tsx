@@ -9,7 +9,7 @@ type CheckboxProps = {
 
 export default function Checkbox({ id, label, checked, onChange }: CheckboxProps) {
   return (
-    <label htmlFor={id} className="flex w-fit cursor-pointer items-center gap-3">
+    <label htmlFor={id} className="-my-1.5 flex min-h-11 w-fit cursor-pointer items-center gap-3">
       <span className="relative flex size-5 items-center justify-center">
         <input
           id={id}

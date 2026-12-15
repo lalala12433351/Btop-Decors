@@ -13,7 +13,7 @@ export default function InstallCard({ install }: { install: Install }) {
           className="object-cover transition duration-700 group-hover:scale-105"
           style={{ objectPosition: install.focus ?? "50% 50%" }}
         />
-        <span className="absolute top-4 left-4 rounded-full bg-cream/95 px-3 py-1 text-[12px] font-medium text-ink">
+        <span className="absolute top-4 left-4 rounded-full bg-cream/95 px-3 py-1 text-[13px] font-medium text-ink">
           {install.room}
         </span>
       </div>
