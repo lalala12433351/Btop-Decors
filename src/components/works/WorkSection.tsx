@@ -37,7 +37,7 @@ export default function WorkSection({ work, index }: WorkSectionProps) {
             {isSample && <Fact label="Project" value="Sample, details to be added" />}
           </dl>
 
-          <ConsultationButton className="group mt-9 inline-flex items-center gap-3 border-b border-primary pb-1.5 text-[16px] font-medium text-ink transition hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep">
+          <ConsultationButton className="group relative after:absolute after:inset-x-0 after:-inset-y-2 mt-9 inline-flex items-center gap-3 border-b border-primary pb-1.5 text-[16px] font-medium text-ink transition hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep">
             Plan a room like this
             <ArrowRightIcon className="size-4 transition group-hover:translate-x-1" />
           </ConsultationButton>

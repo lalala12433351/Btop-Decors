@@ -10,7 +10,7 @@ const CONTRACT_MS = 320;
 const EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 /** The button and the card share the same corner. On the homepage it lines up with the hero text. */
-const cornerClass = "fixed right-4 bottom-4 z-40 sm:right-8 sm:bottom-14 lg:right-[max(2.5rem,calc(50vw-57.5rem))]";
+const cornerClass = "fixed right-4 bottom-4 z-40 sm:right-8 sm:bottom-14 [@media(max-height:500px)]:bottom-4 lg:right-[max(2.5rem,calc(50vw-57.5rem))]";
 
 /** Button fixed to the screen that expands into the enquiry form and contracts back on click. */
 export default function FloatingConsultation() {
@@ -109,7 +109,7 @@ export default function FloatingConsultation() {
         type="button"
         aria-haspopup="dialog"
         onClick={expand}
-        className={`${cornerClass} inline-flex h-13 cursor-pointer items-center rounded-full bg-primary px-9 text-[15px] font-medium text-ink shadow-[0_12px_32px_-8px_rgba(20,14,10,0.45)] transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-deep`}
+        className={`${cornerClass} inline-flex h-12 cursor-pointer items-center rounded-full bg-primary px-7 sm:h-13 sm:px-9 text-[15px] font-medium text-ink shadow-[0_12px_32px_-8px_rgba(20,14,10,0.45)] transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-deep`}
       >
         Get started
       </button>
@@ -118,7 +118,7 @@ export default function FloatingConsultation() {
         ref={cardRef}
         tabIndex={-1}
         aria-label="Book a free consultation"
-        className={`${cornerClass} top-auto left-auto m-0 max-h-[calc(100dvh-2rem)] w-[min(420px,calc(100vw-2rem))] origin-top-left overflow-y-auto overscroll-contain rounded-2xl bg-cream shadow-[0_24px_70px_-16px_rgba(20,14,10,0.55)] outline-none sm:max-h-[calc(100dvh-5rem)]`}
+        className={`${cornerClass} top-auto left-auto m-0 max-h-[calc(100dvh-2rem)] w-[min(420px,calc(100vw-2rem))] origin-top-left overflow-y-auto overscroll-contain rounded-2xl bg-cream shadow-[0_24px_70px_-16px_rgba(20,14,10,0.55)] outline-none sm:max-h-[calc(100dvh-5rem)] [@media(max-height:500px)]:max-h-[calc(100dvh-2rem)]`}
       >
         <div ref={contentRef}>
           <ConsultationForm key={formKey} onSent={() => setSent(true)} />

@@ -2,7 +2,7 @@
 export const CONTACT = {
   address: [
     "Commercial Premises Situated at No.1035, First Floor,",
-    "9th Cross, 24th Main, HSR Layout, Sector-1,",
+    "9th Cross, 24th Main, HSR Layout, Sector‑1,",
     "Bengaluru – 560102",
   ],
   email: "btopdecors@gmail.com",

@@ -25,6 +25,13 @@ export const images = {
       width: 3360,
       height: 1772,
     },
+    /** The middle of the same photo, so phones held upright don't download the parts they never show. */
+    backgroundPortrait: {
+      src: "/images/hero/living-room-arc-lamp-portrait.jpg",
+      alt: "Sunlit living room with a grey sofa, a brass arc lamp, leather chairs and a woven rug",
+      width: 1440,
+      height: 1772,
+    },
   },
   collections: {
     curtains: {

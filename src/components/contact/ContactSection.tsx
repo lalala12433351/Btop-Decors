@@ -2,7 +2,7 @@ import ConsultationForm from "@/components/consultation-form/ConsultationForm";
 import { CONTACT, CONTACT_PAGE } from "@/lib/contact";
 
 const linkClass =
-  "underline decoration-transparent underline-offset-8 transition hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep";
+  "-my-2.5 inline-block py-2.5 underline decoration-transparent underline-offset-8 transition hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep";
 
 /** Page heading and contact details, with the enquiry form beside them. */
 export default function ContactSection() {

@@ -25,7 +25,7 @@ export default function ProductSection({ product, index }: ProductSectionProps) 
           </h2>
           <div className="lg:pt-3">
             <p className="max-w-2xl text-[16px] leading-relaxed text-pretty text-muted sm:text-[18px]">{description}</p>
-            <ConsultationButton className="group mt-7 inline-flex items-center gap-3 border-b border-primary pb-1.5 text-[16px] font-medium text-ink transition hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep">
+            <ConsultationButton className="group relative after:absolute after:inset-x-0 after:-inset-y-2 mt-7 inline-flex items-center gap-3 border-b border-primary pb-1.5 text-[16px] font-medium text-ink transition hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep">
               {ctaLabel}
               <ArrowRightIcon className="size-4 transition group-hover:translate-x-1" />
             </ConsultationButton>

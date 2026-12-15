@@ -44,6 +44,19 @@ function renderStars(rating: number) {
   ));
 }
 
+const TOUCH_QUERY = "(hover: none)";
+
+function subscribeTouch(onChange: () => void) {
+  const query = window.matchMedia(TOUCH_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+/** True on phones and tablets, where there is no pointer to hover with. */
+function useIsTouch() {
+  return React.useSyncExternalStore(subscribeTouch, () => window.matchMedia(TOUCH_QUERY).matches, () => false);
+}
+
 export function InfiniteMovingCards<T extends InfiniteMovingCardItem = InfiniteMovingCardItem>({
   items,
   direction = "left",
@@ -57,6 +70,9 @@ export function InfiniteMovingCards<T extends InfiniteMovingCardItem = InfiniteM
   renderItem,
 }: InfiniteMovingCardsProps<T>) {
   const reduceMotion = useReducedMotion() === true;
+  const isTouch = useIsTouch();
+  // A moving row can't be paused without hovering, so on touch screens the cards stay put and are swiped instead.
+  const swipe = reduceMotion || isTouch;
   const x = useMotionValue(0);
   const viewportRef = React.useRef<HTMLDivElement | null>(null);
   const trackRef = React.useRef<HTMLDivElement | null>(null);
@@ -66,7 +82,7 @@ export function InfiniteMovingCards<T extends InfiniteMovingCardItem = InfiniteM
 
   const safeItems = items ?? [];
   // Enough sets to keep wide screens full while the first one scrolls away.
-  const copies = !loop ? 1 : singleWidth > 0 ? Math.max(2, Math.ceil(viewportWidth / singleWidth) + 1) : 2;
+  const copies = !loop || swipe ? 1 : singleWidth > 0 ? Math.max(2, Math.ceil(viewportWidth / singleWidth) + 1) : 2;
   const renderedItems = Array.from({ length: copies }, () => safeItems).flat();
 
   React.useLayoutEffect(() => {
@@ -95,7 +111,7 @@ export function InfiniteMovingCards<T extends InfiniteMovingCardItem = InfiniteM
   }, [direction, singleWidth, x]);
 
   useAnimationFrame((_, delta) => {
-    if (reduceMotion || safeItems.length <= 1) return;
+    if (swipe || safeItems.length <= 1) return;
     if (pauseOnHover && hovered) return;
     if (singleWidth <= 0) return;
 
@@ -124,13 +140,17 @@ export function InfiniteMovingCards<T extends InfiniteMovingCardItem = InfiniteM
       onMouseEnter={pauseOnHover ? () => setHovered(true) : undefined}
       onMouseLeave={pauseOnHover ? () => setHovered(false) : undefined}
     >
-      {/* With reduced motion the cards stay still, so let people scroll them by hand */}
-      <div ref={viewportRef} className="overflow-hidden motion-reduce:overflow-x-auto">
+      {/* With reduced motion or on touch screens the cards stay still and scroll by hand */}
+      <div ref={viewportRef} className={
+          swipe
+            ? "snap-x snap-mandatory scroll-px-5 overflow-x-auto px-5 [scrollbar-width:none] sm:scroll-px-8 sm:px-8 [&::-webkit-scrollbar]:hidden"
+            : "overflow-hidden"
+        }>
         <motion.div
           ref={trackRef}
           className="flex w-max py-1"
           style={{
-            x: reduceMotion ? 0 : x,
+            x: swipe ? 0 : x,
             gap,
           }}
         >
@@ -139,7 +159,7 @@ export function InfiniteMovingCards<T extends InfiniteMovingCardItem = InfiniteM
             const isCopy = idx >= safeItems.length; // extra sets, only there to fill the loop
             if (renderItem) {
               return (
-                <div key={key} aria-hidden={isCopy || undefined} className={cn("shrink-0", cardClassName)}>
+                <div key={key} aria-hidden={isCopy || undefined} className={cn("shrink-0 snap-start", cardClassName)}>
                   {renderItem(item, idx)}
                 </div>
               );
@@ -218,7 +238,7 @@ export function InfiniteMovingCards<T extends InfiniteMovingCardItem = InfiniteM
         </motion.div>
       </div>
 
-      {showGradientMask ? (
+      {showGradientMask && !swipe ? (
         <>
           <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-linear-to-r from-background via-background/70 to-transparent" />
           <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-linear-to-l from-background via-background/70 to-transparent" />
