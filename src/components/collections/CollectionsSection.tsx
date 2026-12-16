@@ -23,7 +23,7 @@ export default function CollectionsSection() {
           </Link>
         </div>
 
-        <CollectionsGallery collections={COLLECTIONS} exploreHref={ctaHref} exploreLabel={ctaLabel} />
+        <CollectionsGallery collections={COLLECTIONS} />
       </div>
     </section>
   );

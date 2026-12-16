@@ -2,6 +2,7 @@ import ConsultationButton from "@/components/consultation/ConsultationButton";
 import { ChevronRightIcon } from "@/components/icons";
 import { WHY_BTOP } from "@/lib/why-btop";
 import WhyBtopPanel from "./WhyBtopPanel";
+import WhyBtopReasons from "./WhyBtopReasons";
 
 export default function WhyBtopSection() {
   const { heading, intro, ctaLabel } = WHY_BTOP;
@@ -24,6 +25,10 @@ export default function WhyBtopSection() {
         </div>
 
         <WhyBtopPanel />
+      </div>
+
+      <div className="site-container mt-20 sm:mt-28">
+        <WhyBtopReasons />
       </div>
     </section>
   );

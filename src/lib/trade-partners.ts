@@ -75,24 +75,31 @@ export const TRADE_COMMERCIAL: {
    * To add a photo: put the file in /public/images/commercial, list it in lib/images.ts, then set `image` here.
    * Landscape photos, about 2000 x 1500, fit best. Without one, localhost shows an empty frame and the live site shows text only.
    */
-  items: { title: string; text: string; uses: string[]; image?: SiteImage; focus?: string }[];
+  items: { title: string; text: string; uses: string[] /* small tags under the text */; image?: SiteImage; focus?: string }[];
+  cta: { heading: string; text: string; label: string; href: string };
 } = {
-  heading: "Our",
-  headingAccent: "Commercial Range", // shown in sand
-  intro:
-    "Public and work spaces ask more of a material than a home does. These two ranges are made for that kind of daily use.",
+  heading: "Everything",
+  headingAccent: "You Could Ask For", // shown in deep sand
+  intro: "We print our own wallpaper and stitch our own curtains, so your project deals with one team from start to finish.",
   items: [
     {
-      title: "Fire retardant fabrics",
-      text: "Curtain and upholstery fabrics made for hotels, offices and other public spaces. Tell us the fire rating your project has to meet, and we'll suggest fabrics to match.",
-      uses: ["Hotel rooms", "Restaurants", "Auditoriums"],
+      title: "UV print wallpaper",
+      text: "We manufacture UV print wallpaper ourselves. Send us your artwork, pattern or brand graphics, and we'll print them to the size of your wall.",
+      uses: ["Offices", "Hotels", "Restaurants"],
     },
     {
-      title: "Carpet tiles",
-      text: "Modular flooring for busy areas. Tiles can be mixed to mark out zones, and a worn or stained tile can be replaced without lifting the whole floor.",
-      uses: ["Open offices", "Meeting rooms", "Corridors"],
+      title: "Curtains stitched and installed in-house",
+      text: "Our own team stitches your curtains to measure and installs them on site, so the same people look after the fabric, the finish and the fit.",
+      uses: ["Measuring", "Stitching", "Installation"],
+      image: images.collections.curtains,
     },
   ],
+  cta: {
+    heading: "Need any of these for your project?",
+    text: "Tell us what you're looking for and we'll get back to you.",
+    label: "Contact us",
+    href: "/contact",
+  },
 };
 
 export const TRADE_PROCESS = {
@@ -125,7 +132,7 @@ export const TRADE_FORM = {
   catalogue: {
     title: "Get our catalogue",
     text: "Send the form and you can download our product catalogue as a PDF, ready to share with your clients.",
-    /** Put the PDF in /public and its path here, e.g. "/btop-decors-catalogue.pdf". */
+    /** Put the PDF in /public and its path here, e.g. "/btop-decors-catalogue.pdf". Nothing about it shows until then. */
     file: "",
   },
 };

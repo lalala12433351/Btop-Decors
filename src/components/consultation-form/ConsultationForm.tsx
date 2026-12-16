@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { ConsultationFormData, FormAudience, FormErrors } from "@/types/consultation";
+import { CONTACT } from "@/lib/contact";
+import { sendEnquiry } from "@/lib/enquiry-email";
 import { FORM_VARIANTS } from "@/lib/form-variants";
 import { validateStepOne, validateStepTwo } from "@/lib/validation";
 import Button from "@/components/ui/Button";
@@ -17,7 +19,7 @@ const INITIAL_DATA: Omit<ConsultationFormData, "audience"> = {
   name: "",
   countryCode: "+91",
   phone: "",
-  whatsappUpdates: true,
+  email: "",
   area: "",
   propertyType: "",
   studio: "",
@@ -42,6 +44,8 @@ export default function ConsultationForm({ audience = "home", successExtra, onSe
   const [data, setData] = useState<ConsultationFormData>({ ...INITIAL_DATA, audience });
   const [touched, setTouched] = useState<Partial<Record<keyof ConsultationFormData, boolean>>>({});
   const [status, setStatus] = useState<Status>("idle");
+
+  const trapRef = useRef<HTMLInputElement>(null);
 
   const stepErrors: FormErrors = step === 1 ? validateStepOne(data) : validateStepTwo(data);
   const isStepValid = Object.keys(stepErrors).length === 0;
@@ -70,15 +74,12 @@ export default function ConsultationForm({ audience = "home", successExtra, onSe
 
     setStatus("submitting");
     try {
-      const response = await fetch("/api/consultation", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!response.ok) throw new Error("Request failed");
+      // People never see the hidden field, so only a spam bot fills it in: send nothing.
+      if (!trapRef.current?.value) await sendEnquiry(data);
       setStatus("success");
       onSent?.();
-    } catch {
+    } catch (error) {
+      console.error(error);
       setStatus("error");
     }
   };
@@ -112,9 +113,16 @@ export default function ConsultationForm({ audience = "home", successExtra, onSe
 
           {status === "error" && (
             <p role="alert" className="rounded-xl bg-error/10 px-4 py-3 text-[14px] text-error">
-              Something went wrong. Please try again.
+              We couldn&apos;t send your enquiry. Please try again, or call us on{" "}
+              <a href={CONTACT.phone.href} className="font-medium whitespace-nowrap underline underline-offset-2">
+                {CONTACT.phone.label}
+              </a>
+              .
             </p>
           )}
+
+          {/* Spam trap, see handleSubmit. */}
+          <input ref={trapRef} type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
           <div className="flex gap-3 pt-1">
             {step === 2 && (

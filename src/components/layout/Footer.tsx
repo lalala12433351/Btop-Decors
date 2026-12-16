@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FacebookIcon, InstagramIcon, LinkedInIcon } from "@/components/icons";
 import { CONTACT } from "@/lib/contact";
 import { images } from "@/lib/images";
 import { NAV_LINKS } from "@/lib/navigation";
@@ -8,29 +9,53 @@ const headingClass = "type-heading text-[20px] text-ink";
 const linkClass =
   "inline-block py-2.5 sm:py-1.5 underline-offset-4 transition hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep";
 
+const SOCIAL_LINKS = [
+  { name: "Instagram", href: CONTACT.social.instagram, Icon: InstagramIcon },
+  { name: "Facebook", href: CONTACT.social.facebook, Icon: FacebookIcon },
+  { name: "LinkedIn", href: CONTACT.social.linkedin, Icon: LinkedInIcon },
+];
+
 export default function Footer() {
   const { logo } = images.brand;
 
   return (
     <footer className="border-t border-primary/40 bg-cream text-[15px] leading-relaxed text-muted sm:text-[16px]">
       <div className="site-container grid grid-cols-[auto_auto] justify-between gap-x-6 gap-y-12 py-16 sm:grid-cols-2 sm:justify-normal sm:gap-12 sm:py-20 lg:grid-cols-[repeat(4,auto)] lg:justify-between lg:gap-10 xl:py-24">
-        <Image
-          src={logo.src}
-          alt={logo.alt}
-          width={logo.width}
-          height={logo.height}
-          unoptimized
-          className="col-span-2 h-[100px] w-auto sm:col-span-1"
-        />
+        <div className="col-span-2 sm:col-span-1">
+          <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} unoptimized className="h-[100px] w-auto" />
+          <ul className="mt-8 flex gap-3">
+            {SOCIAL_LINKS.map(({ name, href, Icon }) => (
+              <li key={name}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Btop Decors on ${name}`}
+                  className="flex size-11 items-center justify-center rounded-full border border-primary text-ink transition hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-deep"
+                >
+                  <Icon className="size-5" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className="col-span-2 sm:col-span-1">
           <h2 className={headingClass}>Address</h2>
           <address className="mt-6 not-italic">
-            {CONTACT.address.map((line) => (
-              <span key={line} className="lg:block">
-                {line}{" "}
-              </span>
-            ))}
+            <a
+              href={CONTACT.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open in Google Maps"
+              className="underline-offset-4 transition hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep"
+            >
+              {CONTACT.address.map((line) => (
+                <span key={line} className="lg:block">
+                  {line}{" "}
+                </span>
+              ))}
+            </a>
           </address>
         </div>
 

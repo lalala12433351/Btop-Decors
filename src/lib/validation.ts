@@ -16,6 +16,11 @@ export function validateStepOne(data: ConsultationFormData): FormErrors {
     errors.phone = "Please enter a valid phone number";
   }
 
+  const email = data.email.trim();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errors.email = "Please check your email address";
+  }
+
   if (!data.area) {
     errors.area = "Please select your area";
   }
@@ -41,8 +46,4 @@ export function validateStepTwo(data: ConsultationFormData): FormErrors {
   }
 
   return errors;
-}
-
-export function validateConsultation(data: ConsultationFormData): FormErrors {
-  return { ...validateStepOne(data), ...validateStepTwo(data) };
 }
