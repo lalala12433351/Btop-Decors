@@ -86,6 +86,8 @@ export const TRADE_COMMERCIAL: {
       title: "UV print wallpaper",
       text: "We manufacture UV print wallpaper ourselves. Send us your artwork, pattern or brand graphics, and we'll print them to the size of your wall.",
       uses: ["Offices", "Hotels", "Restaurants"],
+      image: images.products.wallpaperBotanicalMural,
+      focus: "60% 50%",
     },
     {
       title: "Curtains stitched and installed in-house",

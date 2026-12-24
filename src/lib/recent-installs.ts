@@ -68,10 +68,7 @@ export const RECENT_INSTALLS: Install[] = [
     focus: "35% 50%",
     description:
       "Grey botanical wallpaper wraps the whole hallway, so a space you only pass through becomes one you notice. A round mirror and a glass console keep it light.",
-    details: [
-      { image: images.products.wallpapersConsole },
-      { image: images.products.wallpapersHallway, focus: "50% 30%" },
-    ],
+    details: [], // its extra stock photos were removed
     isSample: true,
   },
   {
@@ -98,10 +95,7 @@ export const RECENT_INSTALLS: Install[] = [
     image: images.installs.install05,
     description:
       "Wooden blinds turn strong sun into soft, even light. Tilt the slats to cut the glare on a screen, or open them up for the full view.",
-    details: [
-      { image: images.products.windowBlindsSlats },
-      { image: images.products.windowBlindsLight },
-    ],
+    details: [], // its extra stock photos were removed
     isSample: true,
   },
   {
@@ -121,13 +115,79 @@ export const RECENT_INSTALLS: Install[] = [
   },
 ];
 
+const c = images.curtainWorks;
+
+/**
+ * The Curtains page (/works): one section per folder in public/images/curtains, with that folder's photos.
+ * These are Btop Decors' own photos. The homepage keeps using RECENT_INSTALLS above.
+ */
+export const CURTAIN_WORKS: Install[] = [
+  {
+    id: "blackout",
+    title: "Blackout Curtains",
+    room: "Bedrooms and media rooms",
+    services: ["Blackout drapes", "Sheers"],
+    image: c.bedroomBlackout,
+    focus: "50% 55%",
+    stripFocus: "75% 50%",
+    description:
+      "Lined drapes that shut out street lights and early sun, so the room stays dark when you want to sleep. Pair them with a sheer to keep soft daylight in during the day.",
+    details: [],
+  },
+  {
+    id: "cotton",
+    title: "Cotton Curtains",
+    room: "Living rooms and bedrooms",
+    services: ["Cotton drapes", "Sheers"],
+    image: c.cottonGreyPleated,
+    focus: "50% 45%",
+    description:
+      "Soft, breathable cotton that falls in neat pleats and is easy to live with every day. We stitch it in solids, textures and prints to suit the colours of your room.",
+    details: [{ image: c.cottonGreyLinenLook, focus: "50% 40%" }, { image: c.cottonFloralDrapes }, { image: c.cottonBedroomDrapes }],
+  },
+  {
+    id: "embroidery",
+    title: "Embroidered Curtains",
+    room: "Living rooms and bedrooms",
+    services: ["Embroidered sheers", "Drapes"],
+    image: c.embroideredCreamSheer,
+    focus: "50% 45%",
+    description:
+      "Fine embroidery on sheer fabric catches the light and adds detail without making the room feel heavy. Framed by plain or patterned drapes, it gives a window a finished look.",
+    details: [{ image: c.embroideredFloralDrapes }, { image: c.embroideredGreyPleated, focus: "50% 45%" }],
+  },
+  {
+    id: "linen-sheer",
+    title: "Linen Sheer Curtains",
+    room: "Living rooms and lounges",
+    services: ["Linen sheers"],
+    image: c.linenSheerLounge,
+    focus: "50% 50%",
+    stripFocus: "60% 50%",
+    description:
+      "A light linen weave that filters bright sun into a soft glow while keeping the room private. It hangs in relaxed folds that suit calm, natural interiors.",
+    details: [],
+  },
+  {
+    id: "printed",
+    title: "Printed Curtains",
+    room: "Living rooms and kids' rooms",
+    services: ["Printed curtains"],
+    image: c.printedBotanical,
+    focus: "50% 55%",
+    description:
+      "Bold prints turn a window into the centrepiece of the room. Choose from botanicals, colour fades and patterns, printed on fabric and stitched to fit your window.",
+    details: [{ image: c.printedOmbre, focus: "50% 50%" }],
+  },
+];
+
 export const WORKS_PAGE = {
-  heading: "Our Works",
-  intro: "Rooms dressed from the window to the floor. Pick one to see it up close.",
+  heading: "Our Curtains",
+  intro: "Curtains we've stitched and fitted in homes across Bangalore. Pick a style to see it up close.",
   closing: {
-    heading: "Have a Room",
+    heading: "Have a Window",
     headingAccent: "In Mind?", // shown in sand
-    text: "Tell us about your space and we'll help you plan the fabrics, colours and finishes to suit it.",
+    text: "Tell us about your space and we'll help you choose the fabric, style and finish to suit it.",
     ctaLabel: "Book a free consultation",
   },
 };

@@ -3,7 +3,7 @@ import FloatingConsultation from "@/components/consultation/FloatingConsultation
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import PageClosing from "@/components/page/PageClosing";
-import PageHero from "@/components/page/PageHero";
+import ProductsHero from "@/components/products/ProductsHero";
 import ProductSection from "@/components/products/ProductSection";
 import { PRODUCTS, PRODUCTS_PAGE } from "@/lib/products";
 
@@ -14,13 +14,13 @@ export const metadata: Metadata = {
 };
 
 export default function ProductsPage() {
-  const { closing, ...hero } = PRODUCTS_PAGE;
+  const { closing } = PRODUCTS_PAGE;
 
   return (
     <>
       <Navbar onLight />
       <main className="flex-1 bg-page">
-        <PageHero {...hero} linksLabel="Products" links={PRODUCTS.map(({ id, name }) => ({ id, label: name }))} />
+        <ProductsHero />
         {PRODUCTS.map((product, index) => (
           <ProductSection key={product.id} product={product} index={index} />
         ))}

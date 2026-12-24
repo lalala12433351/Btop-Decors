@@ -32,22 +32,31 @@ export default function WorkSection({ work, index }: WorkSectionProps) {
           <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-pretty text-muted sm:text-[18px]">{description}</p>
 
           <dl className="mt-9 max-w-xl border-t border-primary text-[16px]">
-            <Fact label="Room" value={room} />
+            <Fact label="Best for" value={room} />
             <Fact label="What we used" value={services.join(", ")} />
             {isSample && <Fact label="Project" value="Sample, details to be added" />}
           </dl>
 
           <ConsultationButton className="group relative after:absolute after:inset-x-0 after:-inset-y-2 mt-9 inline-flex items-center gap-3 border-b border-primary pb-1.5 text-[16px] font-medium text-ink transition hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep">
-            Plan a room like this
+            Plan curtains like these
             <ArrowRightIcon className="size-4 transition group-hover:translate-x-1" />
           </ConsultationButton>
         </div>
 
         <div className="grid grid-cols-2 gap-4 sm:gap-6">
           <Photo image={image} focus={focus} sizes="(min-width: 1024px) 60vw, 100vw" className="col-span-2 aspect-[4/3] lg:aspect-[3/2]" />
-          {details.map((photo) => (
-            <Photo key={photo.image.src} {...photo} sizes="(min-width: 1024px) 30vw, 50vw" className="aspect-[4/3] lg:aspect-[3/2]" />
-          ))}
+          {details.map((photo, i) => {
+            // An odd photo out at the end takes the full width, so the grid has no gap
+            const isLoneLast = i === details.length - 1 && details.length % 2 === 1;
+            return (
+              <Photo
+                key={photo.image.src}
+                {...photo}
+                sizes={isLoneLast ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 30vw, 50vw"}
+                className={isLoneLast ? "col-span-2 aspect-[4/3] lg:aspect-[3/2]" : "aspect-[4/3] lg:aspect-[3/2]"}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

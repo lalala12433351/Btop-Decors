@@ -41,12 +41,12 @@ export const WHY_BTOP_REASONS: { title: string; text: string; image: SiteImage; 
   {
     title: "Wallpaper we print ourselves",
     text: "We make our own UV print wallpaper, sized to your wall.",
-    image: images.products.wallpapersHallway,
+    image: images.products.wallpaperBotanicalMural,
   },
   {
     title: "Our own fitters",
     text: "The people who install your pieces work for us, and they're a call away afterwards.",
-    image: images.products.windowBlindsSlats,
+    image: images.products.blindsZebraWindow,
   },
   {
     title: "Everything in one place",
