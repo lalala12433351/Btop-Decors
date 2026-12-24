@@ -107,3 +107,22 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* FAQ answers slide open and closed in browsers that can animate to "auto" height; elsewhere they just appear. */
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-item {
+      interpolate-size: allow-keywords;
+    }
+    .faq-item::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 300ms ease,
+        content-visibility 300ms allow-discrete;
+    }
+    .faq-item[open]::details-content {
+      block-size: auto;
+    }
+  }
+}

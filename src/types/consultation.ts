@@ -7,7 +7,7 @@ export type ConsultationFormData = {
   name: string;
   countryCode: string;
   phone: string;
-  whatsappUpdates: boolean;
+  email: string; // optional
   area: string; // area in Bangalore
   // Step 2: project details
   propertyType: string; // homeowners only

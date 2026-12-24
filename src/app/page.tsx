@@ -8,6 +8,7 @@ import WhyBtopSection from "@/components/why-btop/WhyBtopSection";
 import RecentInstallsSection from "@/components/recent-installs/RecentInstallsSection";
 import ForDesignersSection from "@/components/for-designers/ForDesignersSection";
 import ReviewsSection from "@/components/reviews/ReviewsSection";
+import FaqSection from "@/components/faq/FaqSection";
 
 export default function HomePage() {
   return (
@@ -22,6 +23,7 @@ export default function HomePage() {
         <RecentInstallsSection />
         <ForDesignersSection />
         <ReviewsSection />
+        <FaqSection />
       </main>
       <Footer />
       <FloatingConsultation />

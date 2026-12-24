@@ -20,9 +20,9 @@ export default function TradePartnersPage() {
       <Navbar />
       <main className="flex-1 bg-page">
         <TradeHero />
-        <TradeBenefits />
-        <TradeProjects />
         <TradeCommercial />
+        <TradeProjects />
+        <TradeBenefits />
         <TradeProcess />
         <TradePartnerSection />
       </main>

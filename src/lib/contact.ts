@@ -9,10 +9,16 @@ export const CONTACT = {
   phone: { label: "+91 88618 92323", href: "tel:+918861892323" },
   /** The Btop Decors listing on Google Maps, the same one the reviews come from. */
   mapEmbedUrl: "https://maps.google.com/maps?cid=13312784089604186800&z=16&output=embed",
+  mapUrl: "https://maps.google.com/?cid=13312784089604186800",
+  social: {
+    instagram: "https://www.instagram.com/btop_decors/",
+    facebook: "https://www.facebook.com/profile.php?id=100084047197739&mibextid=ZbWKwL",
+    linkedin: "https://www.linkedin.com/in/btop-decor-a05852242/",
+  },
 } as const;
 
 export const CONTACT_PAGE = {
   heading: "Contact",
   headingAccent: "Us", // shown in deep sand
-  intro: "Tell us about your room and we'll help you plan it. Send the form, call, write, or come and see us in HSR Layout.",
+  intro: "Let us help you improve your home, hotel or office. From curtains and wallpapers to blinds and carpets, we'll help you choose what suits the space and fit it for you. Send the form, call, write, or come and see us in HSR Layout.",
 } as const;

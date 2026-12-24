@@ -107,41 +107,66 @@ export const images = {
   },
   /** Extra photos for the products page. PLACEHOLDER stock photos: replace with real Btop Decors products. */
   products: {
-    curtainsTeal: {
-      src: "/images/hero/bedroom-teal-curtains.jpg",
-      alt: "Bedroom with teal silk curtains, an upholstered headboard and a white bedside lamp",
-      width: 1717,
-      height: 2576,
+    // Btop Decors' own photos, in folders by product
+    curtainsSheersAndDrapes: {
+      src: "/images/products/curtains/sheers-and-drapes.jpg",
+      alt: "Patterned white sheers between cream drapes across a wide glass door",
+      width: 960,
+      height: 1280,
     },
-    curtainsSheers: {
-      src: "/images/products/curtains-sheers.jpg",
-      alt: "Living room window with white sheers and beige drapes",
+    curtainsBlushDrapes: {
+      src: "/images/products/curtains/blush-drapes.jpg",
+      alt: "White sheers framed by blush drapes, tied back with copper tiebacks",
+      width: 1122,
+      height: 1402,
+    },
+    curtainsFloralPrint: {
+      src: "/images/products/curtains/floral-print.jpg",
+      alt: "Curtain printed with wild flowers that fade into teal at the hem",
+      width: 1194,
+      height: 1317,
+    },
+    wallpaperBotanicalMural: {
+      src: "/images/products/wallpapers/botanical-mural.jpg",
+      alt: "Botanical mural wallpaper behind a round backlit mirror and wooden side tables",
+      width: 1448,
+      height: 1086,
+    },
+    wallpaperTexturedWall: {
+      src: "/images/products/wallpapers/textured-wall.jpg",
+      alt: "Pale wallpaper with a woven diamond pattern across a full wall",
+      width: 1086,
+      height: 1448,
+    },
+    wallpaperSuperheroMural: {
+      src: "/images/products/wallpapers/superhero-mural.jpg",
+      alt: "Superhero city mural printed across a full wall",
       width: 1600,
-      height: 1200,
+      height: 900,
     },
-    wallpapersConsole: {
-      src: "/images/products/wallpapers-console.jpg",
-      alt: "Botanical wallpaper behind a glass console table and a vase of flowers",
-      width: 1000,
-      height: 750,
+    blindsZebraPair: {
+      src: "/images/products/window-blinds/zebra-pair.jpg",
+      alt: "Two grey zebra blinds either side of a round backlit mirror and a floating shelf",
+      width: 1448,
+      height: 1086,
     },
-    wallpapersHallway: {
-      src: "/images/products/wallpapers-hallway.jpg",
-      alt: "Botanical wallpaper running around a hallway doorway",
-      width: 928,
-      height: 696,
+    blindsZebraWindow: {
+      src: "/images/products/window-blinds/zebra-window.jpg",
+      alt: "Grey zebra blind inside a wooden window frame",
+      width: 1448,
+      height: 1086,
     },
-    windowBlindsSlats: {
-      src: "/images/products/window-blinds-slats.jpg",
-      alt: "Close view of the grain on wooden blind slats",
-      width: 900,
-      height: 675,
+    blindsRomanAlcove: {
+      src: "/images/products/window-blinds/roman-alcove.jpg",
+      alt: "Beige fabric blind in a lit window alcove above a built-in seat",
+      width: 1094,
+      height: 1437,
     },
-    windowBlindsLight: {
-      src: "/images/products/window-blinds-light.jpg",
-      alt: "Daylight passing through open wooden blinds",
-      width: 1040,
-      height: 735,
+    blindsWoodenStaircase: {
+      src: "/images/products/window-blinds/wooden-staircase.jpg",
+      alt: "Wooden blinds on a window beside a floating staircase",
+      width: 960,
+      height: 1280,
     },
     artificialGrassRoll: {
       src: "/images/products/artificial-grass-roll.jpg",
@@ -253,6 +278,74 @@ export const images = {
       alt: "Gold swag with beaded trim over blue damask drapes",
       width: 667,
       height: 500,
+    },
+  },
+  curtainWorks: {
+    bedroomBlackout: {
+      src: "/images/curtains/blackout/bedroom-blackout.jpg",
+      alt: "Bedroom with beige blackout drapes over a full-height sheer",
+      width: 1448,
+      height: 1086,
+    },
+    cottonGreyPleated: {
+      src: "/images/curtains/cotton/grey-pleated.jpg",
+      alt: "Grey cotton drapes in tall pleats over white sheers",
+      width: 1197,
+      height: 1315,
+    },
+    cottonGreyLinenLook: {
+      src: "/images/curtains/cotton/grey-linen-look.jpg",
+      alt: "Pleated grey cotton curtain softening the daylight",
+      width: 1086,
+      height: 1448,
+    },
+    cottonFloralDrapes: {
+      src: "/images/curtains/cotton/floral-drapes.jpg",
+      alt: "Floral cotton drapes tied back either side of a patterned sheer",
+      width: 1340,
+      height: 1075,
+    },
+    cottonBedroomDrapes: {
+      src: "/images/curtains/cotton/bedroom-drapes.jpg",
+      alt: "Beige cotton drapes and a sheer across a bedroom window",
+      width: 1448,
+      height: 1086,
+    },
+    embroideredCreamSheer: {
+      src: "/images/curtains/embroidery/cream-embroidered-sheer.jpg",
+      alt: "Embroidered sheer between cream drapes over a wooden floor",
+      width: 960,
+      height: 1280,
+    },
+    embroideredFloralDrapes: {
+      src: "/images/curtains/embroidery/floral-drapes.jpg",
+      alt: "Embroidered sheer behind tied-back floral drapes",
+      width: 1340,
+      height: 1075,
+    },
+    embroideredGreyPleated: {
+      src: "/images/curtains/embroidery/grey-pleated.jpg",
+      alt: "Embroidered sheers between grey pleated drapes",
+      width: 1197,
+      height: 1315,
+    },
+    linenSheerLounge: {
+      src: "/images/curtains/linen-sheer/lounge-sheer.jpg",
+      alt: "Ivory linen sheer on a brass rod behind an orange armchair",
+      width: 1448,
+      height: 1086,
+    },
+    printedBotanical: {
+      src: "/images/curtains/printed/botanical-print.jpg",
+      alt: "Printed curtain with blue and pink botanicals fading to teal",
+      width: 1194,
+      height: 1317,
+    },
+    printedOmbre: {
+      src: "/images/curtains/printed/ombre-print.jpg",
+      alt: "Printed curtain fading from orange through white to deep blue",
+      width: 1086,
+      height: 1228,
     },
   },
 } satisfies Record<string, Record<string, SiteImage>>;

@@ -12,9 +12,9 @@ export type Product = {
 };
 
 export const PRODUCTS_PAGE = {
-  heading: "Our",
-  headingAccent: "Products", // shown in deep sand
-  intro: "Everything that dresses a room, from the window to the floor. Pick a product to see more, or scroll through them all.",
+  heading: "Made for",
+  headingAccent: "Every Room", // shown in deep sand, on its own line
+  intro: "Everything that dresses a room, from the window to the floor. Pick a product to jump straight to it.",
   closing: {
     heading: "Not Sure What",
     headingAccent: "Suits Your Home?", // shown in sand
@@ -25,7 +25,7 @@ export const PRODUCTS_PAGE = {
 
 /**
  * One section per product, in this order.
- * Review the wording so it matches what Btop Decors sells. Photos are PLACEHOLDER stock photos.
+ * Review the wording so it matches what Btop Decors sells. Curtains, wallpapers and blinds use Btop Decors' own photos; the other products still use PLACEHOLDER stock photos.
  */
 export const PRODUCTS: Product[] = [
   {
@@ -35,9 +35,9 @@ export const PRODUCTS: Product[] = [
       "Made to measure for your windows, from light sheers that soften the sun to full drapes that keep a bedroom dark. Choose the fabric, the pleat and the length, and we'll stitch and hang them for you.",
     ctaLabel: "Ask about curtains",
     photos: [
-      { image: images.products.curtainsTeal, focus: "50% 40%" },
-      { image: images.products.curtainsSheers },
-      { image: images.collections.curtains, focus: "50% 20%" },
+      { image: images.products.curtainsSheersAndDrapes, focus: "50% 45%" },
+      { image: images.products.curtainsBlushDrapes, focus: "50% 45%" },
+      { image: images.products.curtainsFloralPrint },
     ],
   },
   {
@@ -47,9 +47,9 @@ export const PRODUCTS: Product[] = [
       "Change the mood of a room without moving a wall. Pick from botanicals, textures, geometrics and plain shades, for one feature wall or the whole room.",
     ctaLabel: "Ask about wallpapers",
     photos: [
-      { image: images.collections.wallpapers, focus: "35% 50%" },
-      { image: images.products.wallpapersConsole },
-      { image: images.products.wallpapersHallway, focus: "50% 30%" },
+      { image: images.products.wallpaperBotanicalMural },
+      { image: images.products.wallpaperTexturedWall, focus: "50% 40%" },
+      { image: images.products.wallpaperSuperheroMural },
     ],
   },
   {
@@ -59,9 +59,10 @@ export const PRODUCTS: Product[] = [
       "Neat, easy control over light and privacy. Blinds sit close to the window, so they suit kitchens, studies, bathrooms and offices where curtains would get in the way.",
     ctaLabel: "Ask about blinds",
     photos: [
-      { image: images.collections.windowBlinds, focus: "50% 45%" },
-      { image: images.products.windowBlindsSlats },
-      { image: images.products.windowBlindsLight },
+      { image: images.products.blindsZebraPair, focus: "50% 40%" },
+      { image: images.products.blindsZebraWindow },
+      { image: images.products.blindsRomanAlcove, focus: "50% 45%" },
+      { image: images.products.blindsWoodenStaircase, focus: "50% 50%" },
     ],
   },
   {

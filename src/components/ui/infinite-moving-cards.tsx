@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, useAnimationFrame, useMotionValue, useReducedMotion } from "framer-motion";
+import { motion, useAnimationFrame, useMotionValue } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 export type InfiniteMovingCardItem = {
@@ -44,17 +44,18 @@ function renderStars(rating: number) {
   ));
 }
 
-const TOUCH_QUERY = "(hover: none)";
+/** Phones and tablets have no pointer to pause the row with, and some people ask their device for less motion. */
+const SWIPE_QUERY = "(hover: none), (prefers-reduced-motion: reduce)";
 
-function subscribeTouch(onChange: () => void) {
-  const query = window.matchMedia(TOUCH_QUERY);
+function subscribeSwipe(onChange: () => void) {
+  const query = window.matchMedia(SWIPE_QUERY);
   query.addEventListener("change", onChange);
   return () => query.removeEventListener("change", onChange);
 }
 
-/** True on phones and tablets, where there is no pointer to hover with. */
-function useIsTouch() {
-  return React.useSyncExternalStore(subscribeTouch, () => window.matchMedia(TOUCH_QUERY).matches, () => false);
+/** True when the cards should stay put and be swiped by hand. */
+function usePrefersSwipe() {
+  return React.useSyncExternalStore(subscribeSwipe, () => window.matchMedia(SWIPE_QUERY).matches, () => false);
 }
 
 export function InfiniteMovingCards<T extends InfiniteMovingCardItem = InfiniteMovingCardItem>({
@@ -69,10 +70,7 @@ export function InfiniteMovingCards<T extends InfiniteMovingCardItem = InfiniteM
   showGradientMask = true,
   renderItem,
 }: InfiniteMovingCardsProps<T>) {
-  const reduceMotion = useReducedMotion() === true;
-  const isTouch = useIsTouch();
-  // A moving row can't be paused without hovering, so on touch screens the cards stay put and are swiped instead.
-  const swipe = reduceMotion || isTouch;
+  const swipe = usePrefersSwipe();
   const x = useMotionValue(0);
   const viewportRef = React.useRef<HTMLDivElement | null>(null);
   const trackRef = React.useRef<HTMLDivElement | null>(null);

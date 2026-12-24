@@ -5,11 +5,11 @@ import Navbar from "@/components/layout/Navbar";
 import PageClosing from "@/components/page/PageClosing";
 import WorksHero from "@/components/works/WorksHero";
 import WorkSection from "@/components/works/WorkSection";
-import { RECENT_INSTALLS, WORKS_PAGE } from "@/lib/recent-installs";
+import { CURTAIN_WORKS, WORKS_PAGE } from "@/lib/recent-installs";
 
 export const metadata: Metadata = {
-  title: "Our Works | Btop Decors",
-  description: "Rooms with curtains, wallpapers, blinds, sofa fabrics and artificial grass from Btop Decors in Bangalore.",
+  title: "Our Curtains | Btop Decors",
+  description: "Blackout, cotton, embroidered, linen sheer and printed curtains stitched and fitted by Btop Decors in Bangalore.",
 };
 
 export default function WorksPage() {
@@ -18,7 +18,7 @@ export default function WorksPage() {
       <Navbar />
       <main className="flex-1 bg-page">
         <WorksHero />
-        {RECENT_INSTALLS.map((work, index) => (
+        {CURTAIN_WORKS.map((work, index) => (
           <WorkSection key={work.id} work={work} index={index} />
         ))}
         <PageClosing {...WORKS_PAGE.closing} />
