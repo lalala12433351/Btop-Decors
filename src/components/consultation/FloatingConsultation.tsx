@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import ConsultationForm from "@/components/consultation-form/ConsultationForm";
-import { CloseIcon } from "@/components/icons";
+import { CloseIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons";
+import { CONTACT } from "@/lib/contact";
 import { onOpenConsultation } from "@/lib/open-consultation";
 
 const EXPAND_MS = 480;
@@ -111,7 +112,7 @@ export default function FloatingConsultation() {
         onClick={expand}
         className={`${cornerClass} inline-flex h-12 cursor-pointer items-center rounded-full bg-primary px-7 sm:h-13 sm:px-9 text-[15px] font-medium text-ink shadow-[0_12px_32px_-8px_rgba(20,14,10,0.45)] transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-deep`}
       >
-        Get started
+        Let&apos;s talk
       </button>
 
       <dialog
@@ -122,6 +123,28 @@ export default function FloatingConsultation() {
       >
         <div ref={contentRef}>
           <ConsultationForm key={formKey} onSent={() => setSent(true)} />
+          {/* For visitors who would rather talk straight away */}
+          <div className="px-5 pt-1 pb-6 sm:px-7">
+            <p className="text-center text-[14px] text-muted">Or reach us directly</p>
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <a
+                href={CONTACT.phone.href}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-white transition hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-deep"
+              >
+                <PhoneIcon className="size-4.5" />
+                Call us
+              </a>
+              <a
+                href={CONTACT.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#1f8f4e] text-[15px] font-medium text-white transition hover:bg-[#19773f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-deep"
+              >
+                <WhatsAppIcon className="size-5" />
+                WhatsApp
+              </a>
+            </div>
+          </div>
           <button
             type="button"
             aria-label="Close the form"

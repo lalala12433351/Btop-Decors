@@ -66,7 +66,7 @@ export default function WorksHero() {
                       }}
                     />
                     <span className="absolute inset-0 bg-linear-to-t from-ink/80 to-transparent to-50% lg:bg-ink/50 lg:transition-colors lg:duration-500 lg:group-hover:bg-ink/35" />
-                    {/* High enough on desktop to clear the floating "Get started" button */}
+                    {/* High enough on desktop to clear the floating "Let's talk" button */}
                     <span className="absolute inset-x-4 bottom-4 text-[16px] font-medium text-white sm:inset-x-5 sm:bottom-5 sm:text-[17px] lg:inset-x-6 lg:bottom-32">
                       {title}
                     </span>
