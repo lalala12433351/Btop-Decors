@@ -34,6 +34,12 @@ export const images = {
     },
   },
   collections: {
+    curtainsTieback: {
+      src: "/images/collections/curtains-tieback.jpg",
+      alt: "Brown floral curtains held back with tie-backs over a leaf-patterned sheer at a wide window",
+      width: 1340,
+      height: 1075,
+    },
     curtains: {
       src: "/images/collections/curtains.jpg",
       alt: "Gold swag valance over blue damask drapes and an embroidered sheer curtain",

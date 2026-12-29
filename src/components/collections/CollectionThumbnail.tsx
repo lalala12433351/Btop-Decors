@@ -1,35 +1,33 @@
 import Image from "next/image";
-import type { Collection } from "@/lib/collections";
+import type { CollectionPhoto } from "@/lib/collections";
 
 type CollectionThumbnailProps = {
-  collection: Collection;
+  photo: CollectionPhoto;
   isActive: boolean;
-  onSelect: (id: string) => void;
+  onSelect: () => void;
+  className?: string;
 };
 
-/** Small preview of a category; clicking it switches the gallery to that category. */
-export default function CollectionThumbnail({ collection, isActive, onSelect }: CollectionThumbnailProps) {
+/** Small photo of the category on show; clicking it puts that photo in the large frame. */
+export default function CollectionThumbnail({ photo, isActive, onSelect, className = "" }: CollectionThumbnailProps) {
   return (
     <button
       type="button"
-      onClick={() => onSelect(collection.id)}
-      aria-label={`Show ${collection.name}`}
+      onClick={onSelect}
+      aria-label={`Show ${photo.caption}`}
       aria-pressed={isActive}
-      className={`group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-md ring-primary-deep ring-offset-page transition hover:ring-2 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none lg:aspect-auto ${
+      className={`group relative cursor-pointer overflow-hidden rounded-md ring-primary-deep ring-offset-page transition hover:ring-2 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none lg:aspect-auto ${
         isActive ? "ring-2 ring-offset-2" : ""
-      }`}
+      } ${className}`}
     >
       <Image
-        src={collection.image.src}
+        src={photo.image.src}
         alt=""
         fill
         sizes="(min-width: 1024px) 15vw, (min-width: 640px) 33vw, 50vw"
-        className="object-cover transition duration-500 group-hover:scale-105"
-        style={{ objectPosition: collection.focus ?? "50% 50%" }}
+        className="animate-[fade-in_400ms_ease-out] object-cover transition duration-500 group-hover:scale-105"
+        style={{ objectPosition: photo.focus ?? "50% 50%" }}
       />
-      <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/65 to-transparent px-3 pt-6 pb-2 text-left text-[13px] font-medium text-white">
-        {collection.name}
-      </span>
     </button>
   );
 }
