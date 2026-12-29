@@ -7,6 +7,8 @@ export const CONTACT = {
   ],
   email: "btopdecors@gmail.com",
   phone: { label: "+91 88618 92323", href: "tel:+918861892323" },
+  /** Opens a WhatsApp chat with the message already typed in. */
+  whatsapp: `https://wa.me/918861892323?text=${encodeURIComponent("Hi, I am interested in your service")}`,
   /** The Btop Decors listing on Google Maps, the same one the reviews come from. */
   mapEmbedUrl: "https://maps.google.com/maps?cid=13312784089604186800&z=16&output=embed",
   mapUrl: "https://maps.google.com/?cid=13312784089604186800",

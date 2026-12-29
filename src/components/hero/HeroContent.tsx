@@ -15,7 +15,7 @@ export default function HeroContent() {
           <span aria-hidden className="size-2.5 rounded-full bg-white" />
           {label}
         </p>
-        {/* The right side stays free for the floating "Get started" button */}
+        {/* The right side stays free for the floating "Let's talk" button */}
         <p className="max-w-[30rem] text-[16px] leading-relaxed text-pretty text-white/90 sm:mr-48 sm:text-[17px]">{description}</p>
       </div>
     </div>

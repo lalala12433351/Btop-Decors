@@ -89,7 +89,7 @@ export default function Footer() {
         </nav>
       </div>
 
-      {/* Extra room at the bottom on phones so the floating "Get started" button does not cover the line */}
+      {/* Extra room at the bottom on phones so the floating "Let's talk" button does not cover the line */}
       <p className="border-t border-primary/30 px-5 pt-8 pb-24 text-center text-[14px] sm:pb-8">© Btop Decors. All rights reserved.</p>
     </footer>
   );
