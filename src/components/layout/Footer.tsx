@@ -16,13 +16,13 @@ const SOCIAL_LINKS = [
 ];
 
 export default function Footer() {
-  const { logo } = images.brand;
+  const { logoDark: logo } = images.brand;
 
   return (
     <footer className="border-t border-primary/40 bg-cream text-[15px] leading-relaxed text-muted sm:text-[16px]">
       <div className="site-container grid grid-cols-[auto_auto] justify-between gap-x-6 gap-y-12 py-16 sm:grid-cols-2 sm:justify-normal sm:gap-12 sm:py-20 lg:grid-cols-[repeat(4,auto)] lg:justify-between lg:gap-10 xl:py-24">
         <div className="col-span-2 sm:col-span-1">
-          <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} unoptimized className="h-[100px] w-auto" />
+          <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} unoptimized className="h-[110px] w-auto" />
           <ul className="mt-8 flex gap-3">
             {SOCIAL_LINKS.map(({ name, href, Icon }) => (
               <li key={name}>

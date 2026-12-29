@@ -11,7 +11,7 @@ type NavbarProps = {
 };
 
 export default function Navbar({ onLight }: NavbarProps) {
-  const { logo } = images.brand;
+  const { logo, logoDark } = images.brand;
 
   return (
     <NavbarShell onLight={onLight}>
@@ -20,10 +20,7 @@ export default function Navbar({ onLight }: NavbarProps) {
         className="relative mx-auto flex h-(--nav-height) max-w-[120rem] items-center justify-between gap-6 px-5 sm:px-8 lg:px-10"
       >
         <Link href="/" className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-deep nav-clear:focus-visible:outline-white">
-          {/* The filter turns the black lettering white over dark sections and keeps the sand B;
-              over light ones the whole logo is black, as a sand B would not show */}
-          {/* Both effects are off once the navbar is cream */}
-          {/* Served as is: the file is already small, so resizing would only blur it */}
+          {/* Sand lettering over dark photos; deep brown lettering over light pages and the cream bar */}
           <Image
             src={logo.src}
             alt={logo.alt}
@@ -31,7 +28,16 @@ export default function Navbar({ onLight }: NavbarProps) {
             height={logo.height}
             unoptimized
             preload
-            className="h-17 w-auto transition duration-300 nav-clear:brightness-75 nav-clear:hue-rotate-180 nav-clear:invert nav-light:brightness-0"
+            className="hidden h-[3.75rem] w-auto translate-y-1.5 nav-clear:block sm:h-[4.25rem]"
+          />
+          <Image
+            src={logoDark.src}
+            alt={logoDark.alt}
+            width={logoDark.width}
+            height={logoDark.height}
+            unoptimized
+            preload
+            className="h-[3.75rem] w-auto translate-y-1.5 nav-clear:hidden sm:h-[4.25rem]"
           />
         </Link>
 

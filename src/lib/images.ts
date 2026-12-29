@@ -14,8 +14,15 @@ export const images = {
     logo: {
       src: "/images/brand/btop-decor-logo.png",
       alt: "Btop Decor",
-      width: 140,
-      height: 100,
+      width: 369,
+      height: 171,
+    },
+    /** The same logo with the sand parts in deep brown, so it shows on light backgrounds. */
+    logoDark: {
+      src: "/images/brand/btop-decor-logo-dark.png",
+      alt: "Btop Decor",
+      width: 369,
+      height: 171,
     },
   },
   hero: {
