@@ -1,0 +1,38 @@
+# Btop Decors website (static files). Copied to out/.htaccess by `npm run build:static`.
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Secure address, leaving certificate renewal checks alone
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# Old address of the B2B page
+RewriteRule ^designers/?$ /trade-partners/ [R=302,L]
+</IfModule>
+
+<IfModule mod_mime.c>
+AddType image/webp .webp
+AddType video/mp4 .mp4
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+# Pages are always rechecked, so an update shows straight away
+<FilesMatch "\.(html|txt)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(webp|jpg|png|mp4)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+<FilesMatch "\.(js|css|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>
